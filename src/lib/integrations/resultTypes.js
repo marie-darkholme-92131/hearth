@@ -11,14 +11,31 @@
 //           lead, since a search on a home dashboard is most often for a paper
 //   detail  the detail view's look: poster (art beside the text) or compact
 //           (the icon, also while it loads)
-//   buttons the result's buttons, from BUTTONS, before any the result adds
-//           itself (details, play, its `action`, search inside a `filter`)
+//   buttons the result's buttons, from BUTTONS. The result brings the rest
+//           itself (details, play, its `action`, search inside a `filter`),
+//           and all of them line up in BUTTONS order
 
 /** The buttons a result can have, in the order the ⌘K panel lists them. */
 export const BUTTONS = ['details', 'play', 'search-inside', 'open', 'open-other-tab', 'copy-link', 'action'];
 
+/**
+ * The blocks a detail view is made of, in the order it shows them: `head`
+ * beside the art under the title, `body` below. Each shows these keys of an
+ * integration's `details` reply (_types.js).
+ *
+ *   facts   `facts`, `pinned` and `rating`, on one line
+ *   genres  `genres` as chips
+ *   fields  `fields`, a label and value grid
+ *   text    `markdown` or `html`, live boxes with `checklist`
+ *   about   `tagline`, `overview` (its links clickable) and `cast`
+ */
+export const DETAIL_BLOCKS = { head: ['facts', 'genres'], body: ['fields', 'text', 'about'] };
+
 /** The section layouts a type or provider may pick. */
 export const LAYOUTS = ['list', 'grid', 'poster', 'video', 'tracks'];
+
+/** The options a search section may set, and nothing else. contract.js checks them. */
+export const SEARCH_OPTIONS = ['label', 'mode', 'kind', 'layout', 'shelf', 'scoped', 'plainOnly', 'delay', 'filters', 'failMessage', 'query'];
 
 const LINK = ['open', 'open-other-tab', 'copy-link'];
 
